@@ -1,0 +1,30 @@
+---
+description: General project conventions (language, naming, structure, code quality)
+alwaysApply: true
+---
+
+# Project Conventions
+
+## Language
+- Write all **code comments, JSDoc, identifiers, type names, and file names in English**.
+- User-facing UI copy (labels, messages, placeholders) is in **Spanish** (Rioplatense / neutral Spanish for Maquetealo3D).
+
+```typescript
+// BAD
+// 1 minuto
+staleTime: 1000 * 60,
+
+// GOOD
+// 1 minute
+staleTime: 1000 * 60,
+```
+
+## Naming & Structure
+- Use `kebab-case` for file and folder names (e.g., `product-list.component.ts`, `product.service.ts`).
+- Use `PascalCase` for classes, interfaces, and types; `camelCase` for variables and functions; `UPPER_SNAKE_CASE` for constants.
+- Organize features by domain (e.g., `products/`, `product-types/`, `fairs/`, `bi/`) rather than only by technical layer.
+
+## Code Quality
+- Keep functions and components small and single-purpose.
+- Avoid `any`; use strict TypeScript types or `unknown` with type narrowing.
+- Do not leave unused imports, dead code, or `console.log` statements in committed code.

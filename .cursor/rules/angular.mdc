@@ -1,0 +1,36 @@
+---
+description: Angular 22 conventions (standalone, signals, control flow, TanStack Query, Material 3, Tailwind CSS)
+globs: src/**/*.{ts,html,scss,css}
+alwaysApply: false
+---
+
+# Angular 22 Conventions
+
+## Architecture & Components
+- Always use **standalone components** (never `NgModule`).
+- Use `inject()` for dependency injection instead of constructor injection.
+- Prefer `input()`, `output()`, and `model()` signal APIs over `@Input()` / `@Output()`.
+- Use `ChangeDetectionStrategy.OnPush` on components when applicable.
+
+## Reactivity & Templates
+- Use **Signals** (`signal()`, `computed()`, `effect()`) for local and derived state.
+- Use built-in control flow (`@if`, `@for` with `track`, `@switch`, `@defer`) instead of `*ngIf` / `*ngFor`.
+
+```html
+<!-- GOOD -->
+@for (product of products(); track product.id) {
+  <app-product-card [product]="product" />
+} @empty {
+  <p>No products found.</p>
+}
+```
+
+## Server State (TanStack Query)
+- Use `@tanstack/angular-query` (`injectQuery`, `injectMutation`, `injectQueryClient`) for all backend HTTP state.
+- Keep `HttpClient` calls inside dedicated API service methods and consume them through TanStack Query.
+- Invalidate relevant query keys on mutations instead of manually mutating local copies.
+
+## UI & Styling
+- Use **Angular Material (Material 3)** for interactive UI components (tables, dialogs, forms, buttons, sidenav).
+- Use **Tailwind CSS v4** utility classes for layout, spacing, and responsive grids.
+- Keep global Material theming in `src/styles.scss` and Tailwind entry in `src/tailwind.css`.

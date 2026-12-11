@@ -1,0 +1,19 @@
+---
+description: Security standards based on the latest OWASP Top 10
+alwaysApply: true
+---
+
+# Security Standards (OWASP Top 10)
+
+Always apply secure coding practices aligned with the **OWASP Top 10 (2021 / 2025)**:
+
+1. **A01 — Broken Access Control**: Enforce authorization on every backend endpoint; never rely solely on frontend route guards to protect data or actions.
+2. **A02 — Cryptographic Failures**: Use HTTPS/TLS in transit; never store secrets, tokens, or sensitive PII in plain text or client-side code. Prefer `HttpOnly`, `Secure`, `SameSite` cookies over `localStorage` for auth tokens when possible.
+3. **A03 — Injection**: Never concatenate user input into queries, commands, or templates. In Angular, rely on built-in template sanitization and avoid `bypassSecurityTrust*` unless strictly sanitized.
+4. **A04 — Insecure Design**: Validate business rules server-side (e.g., prices, stock, additional costs, profit calculations) and apply least privilege by default.
+5. **A05 — Security Misconfiguration**: Never expose stack traces, debug modes, or permissive CORS (`*` with credentials) in production; configure security headers (CSP, X-Content-Type-Options, etc.).
+6. **A06 — Vulnerable and Outdated Components**: Keep npm and Python dependencies updated and audit regularly (`npm audit`).
+7. **A07 — Identification and Authentication Failures**: Use strong password hashing (Argon2/bcrypt), short-lived tokens, rate limiting on login, and proper session expiration.
+8. **A08 — Software and Data Integrity Failures**: Validate uploaded files (MIME type, size, extension) for product/fair images; verify dependency lockfiles (`package-lock.json`).
+9. **A09 — Security Logging and Monitoring Failures**: Log auth events, access denials, and errors without logging passwords, tokens, or sensitive PII.
+10. **A10 — Server-Side Request Forgery (SSRF)**: Validate and allowlist any external URLs fetched by the backend; never blindly request user-supplied URLs.
